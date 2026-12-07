@@ -1,6 +1,9 @@
 {
     "buildCommand": "npm run build",
     "outputDirectory": "dist",
+    "rewrites": [
+        { "source": "/admin", "destination": "/admin.html" }
+    ],
     "crons": [
         { "path": "/api/cron/rescan", "schedule": "0 * * * *" }
     ],

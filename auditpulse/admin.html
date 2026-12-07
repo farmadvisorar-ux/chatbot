@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — AuditPulse</title>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0a0d13">
+    <meta name="color-scheme" content="dark">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles.css">
+    <link rel="stylesheet" href="./src/admin.css">
+</head>
+<body>
+    <div class="pulse-line" role="presentation" aria-hidden="true"></div>
+    <header class="appbar">
+        <div class="wrap appbar-inner">
+            <a class="brand" href="/"><img class="brand-mark" src="/mark.svg" alt="" width="30" height="30"> AuditPulse <span class="badge-pill badge-fix" style="margin-left:6px">Admin</span></a>
+            <nav class="nav-links" aria-label="Main">
+                <a class="nav-link" href="/dashboard.html" data-nav-icon="grid">Dashboard</a>
+                <a class="nav-link" href="/account.html" data-nav-icon="user">Account</a>
+                <a class="nav-link" href="/admin.html" aria-current="page">Admin</a>
+            </nav>
+            <div id="header-controls" data-auth-controls></div>
+        </div>
+    </header>
+
+    <main class="wrap" style="padding-bottom:80px">
+        <section id="signed-out" hidden class="card center" style="margin-top:60px;max-width:480px;margin-inline:auto">
+            <h1>Admin console</h1>
+            <p class="muted" style="margin:8px 0 20px">Sign in with an authorized admin account to view users, sites, scans, and leads.</p>
+            <button id="signin" type="button">Sign in</button>
+        </section>
+
+        <section id="loading" class="card center" style="margin-top:60px;max-width:480px;margin-inline:auto">
+            <p class="muted">Checking admin access…</p>
+        </section>
+
+        <section id="forbidden" hidden class="card center" style="margin-top:60px;max-width:520px;margin-inline:auto">
+            <h1>Access denied</h1>
+            <p id="forbidden-msg" class="muted" style="margin:8px 0 20px">Your account is not authorized to view the admin console.</p>
+            <a class="mini-cta" href="/dashboard.html">Back to dashboard</a>
+        </section>
+
+        <section id="admin-app" hidden style="margin-top:24px">
+            <div class="admin-head">
+                <div>
+                    <h1>Admin console</h1>
+                    <p id="admin-meta" class="muted" style="font-size:var(--t-sm);margin-top:2px"></p>
+                </div>
+                <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+                    <button type="button" class="admin-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+                    <button type="button" class="admin-tab" role="tab" data-tab="users" aria-selected="false">Users</button>
+                    <button type="button" class="admin-tab" role="tab" data-tab="sites" aria-selected="false">Sites</button>
+                    <button type="button" class="admin-tab" role="tab" data-tab="scans" aria-selected="false">Scans</button>
+                    <button type="button" class="admin-tab" role="tab" data-tab="leads" aria-selected="false">Leads</button>
+                </div>
+            </div>
+
+            <p id="status" class="status" role="status" aria-live="polite" style="margin:12px 0"></p>
+
+            <div id="tab-overview" class="admin-panel"></div>
+
+            <div id="tab-users" class="admin-panel" hidden>
+                <div class="admin-toolbar">
+                    <input type="search" id="users-search" class="admin-search" placeholder="Search users by email, name, or ID…">
+                    <span id="users-count" class="muted" style="font-size:var(--t-sm)"></span>
+                </div>
+                <div class="card admin-table-card">
+                    <div id="users-table" class="admin-table-wrap"></div>
+                </div>
+                <div id="users-pager" class="admin-pager"></div>
+            </div>
+
+            <div id="tab-sites" class="admin-panel" hidden>
+                <div class="admin-toolbar">
+                    <input type="search" id="sites-search" class="admin-search" placeholder="Search sites by hostname, URL, or owner email…">
+                    <span id="sites-count" class="muted" style="font-size:var(--t-sm)"></span>
+                </div>
+                <div class="card admin-table-card">
+                    <div id="sites-table" class="admin-table-wrap"></div>
+                </div>
+                <div id="sites-pager" class="admin-pager"></div>
+            </div>
+
+            <div id="tab-scans" class="admin-panel" hidden>
+                <div class="admin-toolbar">
+                    <input type="search" id="scans-search" class="admin-search" placeholder="Search scans by hostname or email…">
+                    <select id="scans-status" class="admin-select" aria-label="Filter by status">
+                        <option value="">All statuses</option>
+                        <option value="completed">Completed</option>
+                        <option value="running">Running</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                    <span id="scans-count" class="muted" style="font-size:var(--t-sm)"></span>
+                </div>
+                <div class="card admin-table-card">
+                    <div id="scans-table" class="admin-table-wrap"></div>
+                </div>
+                <div id="scans-pager" class="admin-pager"></div>
+            </div>
+
+            <div id="tab-leads" class="admin-panel" hidden>
+                <div class="admin-toolbar">
+                    <input type="search" id="leads-search" class="admin-search" placeholder="Search captured emails…">
+                    <button type="button" id="leads-export" class="mini-cta">Export CSV</button>
+                    <span id="leads-count" class="muted" style="font-size:var(--t-sm)"></span>
+                </div>
+                <div class="card admin-table-card">
+                    <div id="leads-table" class="admin-table-wrap"></div>
+                </div>
+                <div id="leads-pager" class="admin-pager"></div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./src/admin.ts"></script>
+</body>
+</html>

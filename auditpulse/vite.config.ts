@@ -15,6 +15,7 @@ export default defineConfig({
                 report: resolve(__dirname, 'report.html'),
                 account: resolve(__dirname, 'account.html'),
                 verify: resolve(__dirname, 'verify.html'),
+                admin: resolve(__dirname, 'admin.html'),
             },
         },
     },

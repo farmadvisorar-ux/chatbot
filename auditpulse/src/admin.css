@@ -1,0 +1,219 @@
+.admin-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--s-4);
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 4px;
+    flex-wrap: wrap;
+}
+
+.admin-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: var(--r-md);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+
+.admin-tab:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+}
+
+.admin-tab[aria-selected="true"] {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent-line);
+}
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
+    flex-wrap: wrap;
+}
+
+.admin-search {
+    flex: 1;
+    min-width: 220px;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    border-radius: var(--r-md);
+    padding: 9px 12px;
+    font-size: var(--t-base);
+}
+
+.admin-select {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    border-radius: var(--r-md);
+    padding: 7px 10px;
+    font-size: var(--t-sm);
+}
+
+.admin-table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-sm);
+}
+
+.admin-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    color: var(--ink-2);
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tr:hover td {
+    background: rgba(255, 255, 255, .02);
+}
+
+.admin-primary {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.admin-sub {
+    display: block;
+    font-size: var(--t-xs);
+    color: var(--muted);
+}
+
+.admin-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+    margin-top: var(--s-5);
+}
+
+.admin-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 92px;
+    margin-top: var(--s-4);
+    padding-top: 8px;
+}
+
+.admin-bar {
+    flex: 1;
+    min-width: 4px;
+    background: var(--accent);
+    opacity: .8;
+    border-radius: 3px 3px 0 0;
+    transition: opacity .15s;
+}
+
+.admin-bar:hover {
+    opacity: 1;
+}
+
+.admin-bar-alt {
+    background: var(--accent-2);
+}
+
+.admin-bar-empty {
+    background: var(--line);
+    opacity: .6;
+}
+
+.admin-tier-list {
+    display: flex;
+    gap: var(--s-2);
+    flex-wrap: wrap;
+    margin-top: var(--s-3);
+}
+
+.admin-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    margin-top: var(--s-4);
+    font-size: var(--t-sm);
+    color: var(--muted);
+}
+
+.admin-pager-btns {
+    display: flex;
+    gap: var(--s-2);
+}
+
+.badge-danger {
+    background: rgba(255, 77, 109, .15);
+    color: var(--critical);
+}
+
+.badge-neutral {
+    background: rgba(255, 255, 255, .08);
+    color: var(--ink-2);
+}
+
+.tier-select {
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    border-radius: var(--r-sm);
+    padding: 4px 8px;
+    font-size: var(--t-xs);
+    font-weight: 600;
+}
+
+.admin-empty {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .admin-grid-2 {
+        grid-template-columns: 1fr;
+    }
+    .stat-tiles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
